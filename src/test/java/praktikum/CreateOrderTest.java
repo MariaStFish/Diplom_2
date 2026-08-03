@@ -14,6 +14,7 @@ import praktikum.utils.StringRandomUtils;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 
 public class CreateOrderTest extends BaseTest {
     private UserSteps userSteps;
@@ -23,11 +24,6 @@ public class CreateOrderTest extends BaseTest {
     private String validIngredient1;
     private String validIngredient2;
     private static final String INVALID_INGREDIENT = "invalidHash";
-
-
-    //private static final String VALID_INGREDIENT_1 = "60d3b41abdacab0026a733c6";
-    //private static final String VALID_INGREDIENT_2 = "609646e4dc916e00276b2870";
-    //private static final String INVALID_INGREDIENT = "invalidHash";
 
     @Before
     public void setUp() {
@@ -96,7 +92,7 @@ public class CreateOrderTest extends BaseTest {
         OrderRequest orderRequest = new OrderRequest(Collections.emptyList());
 
         var response = orderSteps.createOrderWithAuth(orderRequest, accessToken);
-        orderSteps.checkOrderError(response, 400, "Ingredient ids must be provided");
+        orderSteps.checkOrderError(response, SC_BAD_REQUEST, "Ingredient ids must be provided");
     }
 
     @Test

@@ -10,6 +10,7 @@ import praktikum.models.OrderRequest;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.junit.Assert.assertTrue;
@@ -38,7 +39,7 @@ public class OrderSteps {
                 .when()
                 .get(ApiEndpoints.INGREDIENTS)
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .extract()
                 .jsonPath()
                 .getList("data._id", String.class);
@@ -46,7 +47,7 @@ public class OrderSteps {
 
     @Step("Проверка успешного создания заказа")
     public void checkOrderCreated(ValidatableResponse response) {
-        response.statusCode(200)
+        response.statusCode(SC_OK)
                 .body("success", equalTo(true))
                 .body("name", notNullValue())
                 .body("order.number", notNullValue());
@@ -61,7 +62,7 @@ public class OrderSteps {
 
     @Step("Проверка ошибки 500 при создании заказа с невалидным хешем")
     public void checkOrderInternalServerError(ValidatableResponse response) {
-        response.statusCode(500);
+        response.statusCode(SC_INTERNAL_SERVER_ERROR);
         String responseBody = response.extract().asString();
         assertTrue("Ответ должен содержать ошибку", responseBody.contains("Internal Server Error"));
     }

@@ -8,6 +8,7 @@ import org.junit.Test;
 import praktikum.models.UserRequest;
 import praktikum.steps.UserSteps;
 import praktikum.utils.StringRandomUtils;
+import static org.apache.http.HttpStatus.SC_UNAUTHORIZED;
 
 public class LoginUserTest extends BaseTest{
     private UserSteps userSteps;
@@ -55,7 +56,7 @@ public class LoginUserTest extends BaseTest{
         );
 
         var response = userSteps.loginUser(invalidUserRequest);
-        userSteps.checkLoginError(response, 401, "email or password are incorrect");
+        userSteps.checkLoginError(response, SC_UNAUTHORIZED, "email or password are incorrect");
     }
 
     @Test
@@ -69,7 +70,7 @@ public class LoginUserTest extends BaseTest{
         );
 
         var response = userSteps.loginUser(invalidUserRequest);
-        userSteps.checkLoginError(response, 401, "email or password are incorrect");
+        userSteps.checkLoginError(response, SC_UNAUTHORIZED, "email or password are incorrect");
     }
 
     @Test
@@ -83,6 +84,6 @@ public class LoginUserTest extends BaseTest{
         );
 
         var response = userSteps.loginUser(invalidUserRequest);
-        userSteps.checkLoginError(response, 401, "email or password are incorrect");
+        userSteps.checkLoginError(response, SC_UNAUTHORIZED, "email or password are incorrect");
     }
 }

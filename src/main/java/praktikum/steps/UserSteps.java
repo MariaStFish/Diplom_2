@@ -5,6 +5,8 @@ import io.restassured.response.ValidatableResponse;
 import praktikum.client.UserClient;
 import praktikum.models.UserRequest;
 import praktikum.models.UserResponse;
+
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.junit.Assert.*;
 
@@ -33,7 +35,7 @@ public class UserSteps {
 
     @Step("Проверка успешного ответа пользователя")
     public void checkUserSuccessResponse(ValidatableResponse response, UserRequest userRequest) {
-        response.statusCode(200);
+        response.statusCode(SC_OK);
 
         UserResponse userResponse = response.extract().as(UserResponse.class);
         assertTrue("Ответ должен быть успешным", userResponse.isSuccess());
@@ -45,7 +47,7 @@ public class UserSteps {
 
     @Step("Проверка успешной авторизации пользователя")
     public void checkUserLoggedIn(ValidatableResponse response, UserRequest userRequest) {
-        response.statusCode(200);
+        response.statusCode(SC_OK);
 
         UserResponse userResponse = response.extract().as(UserResponse.class);
         assertTrue("Пользователь должен быть авторизован", userResponse.isSuccess());

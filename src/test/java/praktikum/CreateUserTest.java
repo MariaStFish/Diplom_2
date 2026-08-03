@@ -8,6 +8,7 @@ import org.junit.Test;
 import praktikum.models.UserRequest;
 import praktikum.steps.UserSteps;
 import praktikum.utils.StringRandomUtils;
+import static org.apache.http.HttpStatus.SC_FORBIDDEN;
 
 public class CreateUserTest extends BaseTest {
     private UserSteps userSteps;
@@ -58,7 +59,7 @@ public class CreateUserTest extends BaseTest {
 
         var response = userSteps.createUser(userRequest);
 
-        userSteps.checkUserCreationError(response, 403, "User already exists");
+        userSteps.checkUserCreationError(response, SC_FORBIDDEN, "User already exists");
     }
 
     @Test
@@ -69,7 +70,7 @@ public class CreateUserTest extends BaseTest {
 
         var response = userSteps.createUser(userRequest);
 
-        userSteps.checkUserCreationError(response, 403, "Email, password and name are required fields");
+        userSteps.checkUserCreationError(response, SC_FORBIDDEN, "Email, password and name are required fields");
     }
 
     @Test
@@ -80,7 +81,7 @@ public class CreateUserTest extends BaseTest {
 
         var response = userSteps.createUser(userRequest);
 
-        userSteps.checkUserCreationError(response, 403, "Email, password and name are required fields");
+        userSteps.checkUserCreationError(response, SC_FORBIDDEN, "Email, password and name are required fields");
     }
 
     @Test
@@ -91,6 +92,6 @@ public class CreateUserTest extends BaseTest {
 
         var response = userSteps.createUser(userRequest);
 
-        userSteps.checkUserCreationError(response, 403, "Email, password and name are required fields");
+        userSteps.checkUserCreationError(response, SC_FORBIDDEN, "Email, password and name are required fields");
     }
 }
